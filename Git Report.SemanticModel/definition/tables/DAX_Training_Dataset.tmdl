@@ -1,0 +1,144 @@
+table DAX_Training_Dataset
+	lineageTag: ec0925ff-c8f4-4d69-9132-90526e6eabdf
+
+	column OrderID
+		dataType: string
+		lineageTag: dde16bc6-acc2-4fdc-8bda-ef10b9221bd9
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 571fe084-84d1-4a2b-9a8b-b7a78d27de55
+		summarizeBy: sum
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 8a900a17-188b-4986-9885-313ea7b139c3
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 06312231-c99c-4669-b063-124d4c8d921d
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerCity
+		dataType: string
+		lineageTag: dbc5c34d-c806-4361-bc73-83f4b8ec7b8f
+		summarizeBy: none
+		sourceColumn: CustomerCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: b3955744-311b-4370-b2d0-b90a78f9139c
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: e25df0be-5c16-481f-bef6-f07731268687
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategory
+		dataType: string
+		lineageTag: 54029b97-401c-4737-a1ba-3e905fb32a07
+		summarizeBy: none
+		sourceColumn: SubCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: ce323558-0d00-4508-894a-c3e0b0bc8973
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: e1eb2183-d528-4447-a9c2-6e818b69120e
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 8e220e2b-8c29-4b95-bc4b-5a50755ce8d9
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Discount
+		dataType: double
+		lineageTag: c892080d-1fb8-43cb-abdd-30f17d49678f
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShippingCost
+		dataType: double
+		lineageTag: 4093faaf-7f25-425d-9340-ac2b0a360d20
+		summarizeBy: sum
+		sourceColumn: ShippingCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderStatus
+		dataType: string
+		lineageTag: fc61b488-3996-4c88-8d5b-ca0fa912652d
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRep
+		dataType: string
+		lineageTag: b913d859-ba81-4bf6-bdf5-fc4580249ac8
+		summarizeBy: none
+		sourceColumn: SalesRep
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DAX_Training_Dataset = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\deepak.k\Downloads\DAX_Training_Dataset.xlsx"), null, true),
+				    DAX_Training_Dataset_Sheet = Source{[Item="DAX_Training_Dataset",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DAX_Training_Dataset_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", type text}, {"OrderDate", Int64.Type}, {"CustomerID", type text}, {"CustomerName", type text}, {"CustomerCity", type text}, {"Region", type text}, {"Category", type text}, {"SubCategory", type text}, {"ProductName", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Discount", type number}, {"ShippingCost", type number}, {"OrderStatus", type text}, {"SalesRep", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
